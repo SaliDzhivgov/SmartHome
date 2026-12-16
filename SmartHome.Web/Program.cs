@@ -7,6 +7,7 @@ using SmartHome.Web.Data.Entities;
 using SmartHome.Web.Infrastructure;
 using SmartHome.Web.Services;
 using SmartHome.Web.Services.Interfaces;
+using SmartHome.Web.Data.Seeding;
 using static SmartHome.Web.Common.ValidationConstants;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -65,8 +66,11 @@ var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
 {
-    var dbContext = scope.ServiceProvider.GetRequiredService<SmartHomeDbContext>();
+    var services = scope.ServiceProvider;
+    var dbContext = services.GetRequiredService<SmartHomeDbContext>();
     dbContext.Database.Migrate();
+
+    await IdentitySeeder.SeedAsync(services, app.Configuration);
 }
 
 var culture = (CultureInfo)CultureInfo.GetCultureInfo("bg-BG").Clone();
