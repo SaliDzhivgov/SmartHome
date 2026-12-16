@@ -1,9 +1,13 @@
 using System.Globalization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 using SmartHome.Web.Data;
+using SmartHome.Web.Data.Entities;
+using SmartHome.Web.Infrastructure;
 using SmartHome.Web.Services;
 using SmartHome.Web.Services.Interfaces;
+using static SmartHome.Web.Common.ValidationConstants;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,6 +16,32 @@ string connectionString = builder.Configuration.GetConnectionString("DefaultConn
 
 builder.Services.AddDbContext<SmartHomeDbContext>(options => options.UseSqlServer(connectionString));
 
+// ASP.NET Core Identity: потребители + роли, съхранени в нашата база
+builder.Services
+    .AddIdentity<ApplicationUser, IdentityRole>(options =>
+    {
+        options.SignIn.RequireConfirmedAccount = false;
+        options.User.RequireUniqueEmail = true;
+
+        options.Password.RequiredLength = PasswordMinLength;
+        options.Password.RequireDigit = true;
+        options.Password.RequireLowercase = true;
+        options.Password.RequireUppercase = false;
+        options.Password.RequireNonAlphanumeric = false;
+
+        options.Lockout.MaxFailedAccessAttempts = 5;
+        options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);
+    })
+    .AddEntityFrameworkStores<SmartHomeDbContext>()
+    .AddDefaultTokenProviders()
+    .AddErrorDescriber<BulgarianIdentityErrorDescriber>();
+
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Account/Login";
+    options.LogoutPath = "/Account/Logout";
+    options.AccessDeniedPath = "/Account/AccessDenied";
+});
 
 builder.Services.AddScoped<IRoomService, RoomService>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
@@ -21,7 +51,6 @@ builder.Services.AddScoped<IDashboardService, DashboardService>();
 
 builder.Services.AddControllersWithViews(options =>
 {
-    
     var messages = options.ModelBindingMessageProvider;
     messages.SetValueMustNotBeNullAccessor(_ => "Полето е задължително.");
     messages.SetValueMustBeANumberAccessor(field => $"Полето „{field}“ трябва да бъде число.");
@@ -34,13 +63,11 @@ builder.Services.AddControllersWithViews(options =>
 
 var app = builder.Build();
 
-
 using (var scope = app.Services.CreateScope())
 {
     var dbContext = scope.ServiceProvider.GetRequiredService<SmartHomeDbContext>();
     dbContext.Database.Migrate();
 }
-
 
 var culture = (CultureInfo)CultureInfo.GetCultureInfo("bg-BG").Clone();
 culture.NumberFormat.NumberDecimalSeparator = ".";
@@ -64,6 +91,8 @@ app.UseRequestLocalization(localizationOptions);
 
 app.UseRouting();
 
+// Редът е важен: първо "кой си ти", после "какво ти е позволено"
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllerRoute(
