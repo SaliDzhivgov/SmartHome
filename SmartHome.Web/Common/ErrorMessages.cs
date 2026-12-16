@@ -19,5 +19,10 @@
         public const string InvalidRoom = "Избраната стая не съществува.";
         public const string InvalidCategory = "Избраната категория не съществува.";
         public const string InvalidManufacturer = "Избраният производител не съществува.";
+
+        public const string InvalidEmail = "Въведете валиден имейл адрес.";
+        public const string PasswordsDoNotMatch = "Паролите не съвпадат.";
+        public const string InvalidLogin = "Невалиден имейл или парола.";
+        public const string AccountLocked = "Профилът е временно заключен след няколко неуспешни опита. Опитайте отново след 5 минути.";
     }
 }

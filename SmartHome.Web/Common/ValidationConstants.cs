@@ -27,5 +27,11 @@
         public const double DevicePowerMin = 0.1;
         public const double DevicePowerMax = 5000;
         public const int DeviceNotesMaxLength = 500;
+
+        public const int UserDisplayNameMinLength = 2;
+        public const int UserDisplayNameMaxLength = 50;
+        public const int UserEmailMaxLength = 100;
+        public const int PasswordMinLength = 6;
+        public const int PasswordMaxLength = 100;
     }
 }

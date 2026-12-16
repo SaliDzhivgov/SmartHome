@@ -1,9 +1,10 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using SmartHome.Web.Data.Entities;
 
 namespace SmartHome.Web.Data
 {
-    public class SmartHomeDbContext : DbContext
+    public class SmartHomeDbContext : IdentityDbContext<ApplicationUser>
     {
         public SmartHomeDbContext(DbContextOptions<SmartHomeDbContext> options)
             : base(options)
@@ -20,10 +21,11 @@ namespace SmartHome.Web.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            // Зарежда всички класове IEntityTypeConfiguration от папка Data/Configurations
-            modelBuilder.ApplyConfigurationsFromAssembly(typeof(SmartHomeDbContext).Assembly);
-
+            // Първо Identity конфигурацията (ключове на AspNetUsers, AspNetRoles и т.н.)
             base.OnModelCreating(modelBuilder);
+
+            // След това нашите конфигурации от папка Data/Configurations
+            modelBuilder.ApplyConfigurationsFromAssembly(typeof(SmartHomeDbContext).Assembly);
         }
     }
 }
