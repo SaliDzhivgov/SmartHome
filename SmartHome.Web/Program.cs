@@ -8,6 +8,7 @@ using SmartHome.Web.Infrastructure;
 using SmartHome.Web.Services;
 using SmartHome.Web.Services.Interfaces;
 using SmartHome.Web.Data.Seeding;
+using Microsoft.AspNetCore.Mvc;
 using static SmartHome.Web.Common.ValidationConstants;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -53,6 +54,7 @@ builder.Services.AddScoped<IUserService, UserService>();
 
 builder.Services.AddControllersWithViews(options =>
 {
+    options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
     var messages = options.ModelBindingMessageProvider;
     messages.SetValueMustNotBeNullAccessor(_ => "Полето е задължително.");
     messages.SetValueMustBeANumberAccessor(field => $"Полето „{field}“ трябва да бъде число.");
