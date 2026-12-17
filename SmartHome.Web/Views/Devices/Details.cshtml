@@ -22,20 +22,22 @@
 
 <div class="row g-4">
     <div class="col-lg-4">
-        <div class="sh-panel text-center @(Model.IsOn ? "is-on" : "is-off")">
+        <div class="sh-panel text-center @(Model.IsOn ? "is-on" : "is-off")" data-device-root>
             <span class="sh-device-icon mx-auto mb-3" style="width: 5rem; height: 5rem; font-size: 2.2rem;">
                 <i class="bi @Model.CategoryIcon"></i>
             </span>
             <div class="mb-3">
-                <span class="badge sh-status-badge"><span class="sh-dot"></span>@(Model.IsOn ? "Включено" : "Изключено")</span>
+                <span class="badge sh-status-badge">
+                    <span class="sh-dot"></span><span data-status-text>@(Model.IsOn ? "Включено" : "Изключено")</span>
+                </span>
             </div>
             <div class="sh-power fs-4 mb-3"><i class="bi bi-lightning-charge-fill"></i> @Model.PowerWatts.ToString("0.#") W</div>
             @if (User.Identity?.IsAuthenticated == true)
             {
-                <form asp-action="Toggle" asp-route-id="@Model.Id" method="post">
+                <form asp-action="Toggle" asp-route-id="@Model.Id" method="post" data-ajax-toggle data-device-id="@Model.Id">
                     <input type="hidden" name="returnUrl" value="@Url.Action("Details", new { id = Model.Id })" />
                     <button type="submit" class="btn sh-toggle-btn w-100">
-                        <i class="bi bi-power"></i> @(Model.IsOn ? "Изключи" : "Включи")
+                        <i class="bi bi-power"></i> <span data-toggle-text>@(Model.IsOn ? "Изключи" : "Включи")</span>
                     </button>
                 </form>
             }
