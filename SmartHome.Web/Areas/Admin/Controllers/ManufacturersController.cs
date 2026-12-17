@@ -4,9 +4,9 @@ using SmartHome.Web.Infrastructure;
 using SmartHome.Web.Services.Interfaces;
 using SmartHome.Web.ViewModels.Manufacturers;
 
-namespace SmartHome.Web.Controllers
+namespace SmartHome.Web.Areas.Admin.Controllers
 {
-    public class ManufacturersController : Controller
+    public class ManufacturersController : BaseAdminController
     {
         private readonly IManufacturerService manufacturerService;
 
