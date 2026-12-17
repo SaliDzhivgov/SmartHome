@@ -1,7 +1,20 @@
-﻿
-@model DeviceFilterViewModel
+﻿@model DeviceFilterViewModel
 @{
     ViewData["Title"] = "Устройства";
+
+    // Запазваме активните филтри в линковете на страниците
+    var routeValues = new Dictionary<string, string>();
+    if (!string.IsNullOrWhiteSpace(Model.SearchTerm)) routeValues["SearchTerm"] = Model.SearchTerm;
+    if (Model.RoomId.HasValue) routeValues["RoomId"] = Model.RoomId.Value.ToString();
+    if (Model.CategoryId.HasValue) routeValues["CategoryId"] = Model.CategoryId.Value.ToString();
+    if (Model.Status != DeviceStatusFilter.All) routeValues["Status"] = Model.Status.ToString();
+
+    var pagination = new PaginationViewModel
+    {
+        CurrentPage = Model.Page,
+        TotalPages = Model.TotalPages,
+        RouteValues = routeValues
+    };
 }
 
 <div class="sh-page-header sh-fade-in">
@@ -9,12 +22,21 @@
         <div class="sh-eyebrow">Управление</div>
         <h1 class="display-6">Устройства</h1>
     </div>
-    <a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Добави устройство</a>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Добави устройство</a>
+    }
 </div>
 
 <partial name="_DeviceFilters" model="Model" />
 
-<p class="text-muted small mb-3">Намерени устройства: <strong>@Model.Devices.Count()</strong></p>
+<p class="text-muted small mb-3">
+    Намерени устройства: <strong>@Model.TotalCount</strong>
+    @if (Model.TotalPages > 1)
+    {
+        <span>· страница @Model.Page от @Model.TotalPages</span>
+    }
+</p>
 
 @if (!Model.Devices.Any())
 {
@@ -33,4 +55,6 @@ else
             </div>
         }
     </div>
+
+    <partial name="_Pagination" model="pagination" />
 }

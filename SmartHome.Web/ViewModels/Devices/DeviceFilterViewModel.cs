@@ -14,6 +14,17 @@ namespace SmartHome.Web.ViewModels.Devices
     // Параметрите на филтъра идват от адреса (?SearchTerm=...&RoomId=...), а резултатът се връща в Devices
     public class DeviceFilterViewModel
     {
+        public const int PageSize = 8;
+
+        [Display(Name = "Страница")]
+        public int Page { get; set; } = 1;
+
+        [BindNever]
+        public int TotalCount { get; set; }
+
+        public int TotalPages => (int)Math.Ceiling(TotalCount / (double)PageSize);
+
+
         [Display(Name = "Търсене")]
         public string? SearchTerm { get; set; }
 

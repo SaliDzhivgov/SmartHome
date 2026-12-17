@@ -47,9 +47,18 @@ namespace SmartHome.Web.Services
                 query = query.Where(d => !d.IsOn);
             }
 
+            filter.TotalCount = await query.CountAsync();
+
+           
+            int totalPages = Math.Max(1, filter.TotalPages);
+            filter.Page = Math.Clamp(filter.Page, 1, totalPages);
+
             filter.Devices = await query
                 .OrderBy(d => d.Room.Name)
                 .ThenBy(d => d.Name)
+                .ThenBy(d => d.Id)
+                .Skip((filter.Page - 1) * DeviceFilterViewModel.PageSize)
+                .Take(DeviceFilterViewModel.PageSize)
                 .Select(DeviceProjections.ToCard)
                 .ToListAsync();
 
