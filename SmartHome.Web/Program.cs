@@ -74,6 +74,7 @@ using (var scope = app.Services.CreateScope())
     dbContext.Database.Migrate();
 
     await IdentitySeeder.SeedAsync(services, app.Configuration);
+    await MaintenanceLogSeeder.SeedAsync(dbContext, app.Configuration);
 }
 
 var culture = (CultureInfo)CultureInfo.GetCultureInfo("bg-BG").Clone();
