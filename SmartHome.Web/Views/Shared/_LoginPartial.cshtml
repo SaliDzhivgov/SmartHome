@@ -12,7 +12,7 @@
             <span class="nav-link"><i class="bi bi-person-circle"></i> @displayName</span>
         </li>
         <li class="nav-item">
-            <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+            <form asp-area="" asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
                 <button type="submit" class="btn btn-link nav-link">
                     <i class="bi bi-box-arrow-right"></i> Изход
                 </button>
@@ -22,12 +22,12 @@
     else
     {
         <li class="nav-item">
-            <a class="nav-link" asp-controller="Account" asp-action="Login">
+            <a class="nav-link" asp-area="" asp-controller="Account" asp-action="Login">
                 <i class="bi bi-box-arrow-in-right"></i> Вход
             </a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" asp-controller="Account" asp-action="Register">
+            <a class="nav-link" asp-area="" asp-controller="Account" asp-action="Register">
                 <i class="bi bi-person-plus"></i> Регистрация
             </a>
         </li>

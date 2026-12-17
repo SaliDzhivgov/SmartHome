@@ -13,7 +13,8 @@
 <body>
     @{
         string? currentController = ViewContext.RouteData.Values["controller"]?.ToString();
-        string ActiveClass(string controller) => currentController == controller ? "active" : string.Empty;
+        bool isAdminArea = ViewContext.RouteData.Values["area"]?.ToString() == AreaNames.Admin;
+        string ActiveClass(string controller) => !isAdminArea && currentController == controller ? "active" : string.Empty;
     }
 
     <header>
@@ -30,34 +31,35 @@
                 <div class="collapse navbar-collapse" id="mainNav">
                     <ul class="navbar-nav me-auto">
                         <li class="nav-item">
-                            <a class="nav-link @ActiveClass("Home")" asp-controller="Home" asp-action="Index">
+                            <a class="nav-link @ActiveClass("Home")" asp-area="" asp-controller="Home" asp-action="Index">
                                 <i class="bi bi-speedometer2"></i> Табло
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link @ActiveClass("Devices")" asp-controller="Devices" asp-action="Index">
+                            <a class="nav-link @ActiveClass("Devices")" asp-area="" asp-controller="Devices" asp-action="Index">
                                 <i class="bi bi-cpu"></i> Устройства
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link @ActiveClass("Rooms")" asp-controller="Rooms" asp-action="Index">
+                            <a class="nav-link @ActiveClass("Rooms")" asp-area="" asp-controller="Rooms" asp-action="Index">
                                 <i class="bi bi-door-open"></i> Стаи
                             </a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link @ActiveClass("Categories")" asp-controller="Categories" asp-action="Index">
-                                <i class="bi bi-tags"></i> Категории
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link @ActiveClass("Manufacturers")" asp-controller="Manufacturers" asp-action="Index">
-                                <i class="bi bi-building"></i> Производители
-                            </a>
-                        </li>
+                        @if (User.IsInRole(RoleNames.Administrator))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link @(isAdminArea ? "active" : string.Empty)" asp-area="Admin" asp-controller="Home" asp-action="Index">
+                                    <i class="bi bi-shield-lock"></i> Админ панел
+                                </a>
+                            </li>
+                        }
                     </ul>
-                    <a class="btn sh-btn-accent" asp-controller="Devices" asp-action="Create">
-                        <i class="bi bi-plus-lg"></i> Добави устройство
-                    </a>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <a class="btn sh-btn-accent" asp-area="" asp-controller="Devices" asp-action="Create">
+                            <i class="bi bi-plus-lg"></i> Добави устройство
+                        </a>
+                    }
                     <partial name="_LoginPartial" />
                 </div>
             </div>
