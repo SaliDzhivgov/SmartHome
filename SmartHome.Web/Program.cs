@@ -88,11 +88,19 @@ var localizationOptions = new RequestLocalizationOptions
 };
 localizationOptions.RequestCultureProviders.Clear();
 
-if (!app.Environment.IsDevelopment())
+if (app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Home/Error");
+    app.UseDeveloperExceptionPage();
+}
+else
+{
+    // Production: всяко необработено изключение показва нашата страница за 500
+    app.UseExceptionHandler("/Home/Error/500");
     app.UseHsts();
 }
+
+// 404 и другите кодове за грешка (без тяло) се показват с нашите страници
+app.UseStatusCodePagesWithReExecute("/Home/Error/{0}");
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
