@@ -19,6 +19,8 @@ namespace SmartHome.Web.Data
 
         public DbSet<Device> Devices { get; set; } = null!;
 
+        public DbSet<MaintenanceLog> MaintenanceLogs { get; set; } = null!;
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             // Първо Identity конфигурацията (ключове на AspNetUsers, AspNetRoles и т.н.)

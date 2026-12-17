@@ -33,5 +33,11 @@
         public const int UserEmailMaxLength = 100;
         public const int PasswordMinLength = 6;
         public const int PasswordMaxLength = 100;
+
+        public const int MaintenanceTitleMinLength = 3;
+        public const int MaintenanceTitleMaxLength = 80;
+        public const int MaintenanceDescriptionMaxLength = 500;
+        public const string MaintenanceCostMin = "0";
+        public const string MaintenanceCostMax = "100000";
     }
 }

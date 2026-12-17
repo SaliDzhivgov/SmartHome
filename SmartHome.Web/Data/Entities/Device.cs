@@ -40,5 +40,7 @@ namespace SmartHome.Web.Data.Entities
         public int ManufacturerId { get; set; }
 
         public Manufacturer Manufacturer { get; set; } = null!;
+
+        public ICollection<MaintenanceLog> MaintenanceLogs { get; set; } = new HashSet<MaintenanceLog>();
     }
 }
