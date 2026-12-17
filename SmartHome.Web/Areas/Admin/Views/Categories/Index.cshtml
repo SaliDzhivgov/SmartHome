@@ -30,7 +30,7 @@ else
                         <span class="sh-device-icon"><i class="bi @category.Icon"></i></span>
                         <div>
                             <h2 class="h6 fw-bold mb-0">@category.Name</h2>
-                            <a asp-controller="Devices" asp-action="Index" asp-route-CategoryId="@category.Id" class="small">
+                            <a asp-area="" asp-controller="Devices" asp-action="Index" asp-route-CategoryId="@category.Id" class="small">
                                 @category.DeviceCount устройства
                             </a>
                         </div>

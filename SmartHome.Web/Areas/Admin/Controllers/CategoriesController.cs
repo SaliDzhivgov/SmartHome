@@ -4,9 +4,9 @@ using SmartHome.Web.Infrastructure;
 using SmartHome.Web.Services.Interfaces;
 using SmartHome.Web.ViewModels.Categories;
 
-namespace SmartHome.Web.Controllers
+namespace SmartHome.Web.Areas.Admin.Controllers
 {
-    public class CategoriesController : Controller
+    public class CategoriesController : BaseAdminController
     {
         private readonly ICategoryService categoryService;
 
