@@ -503,6 +503,52 @@ namespace SmartHome.Web.Migrations
                         });
                 });
 
+            modelBuilder.Entity("SmartHome.Web.Data.Entities.MaintenanceLog", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal?>("Cost")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<string>("CreatedById")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("DeviceId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("PerformedOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedById");
+
+                    b.HasIndex("DeviceId", "PerformedOn");
+
+                    b.ToTable("MaintenanceLogs", t =>
+                        {
+                            t.HasCheckConstraint("CK_MaintenanceLogs_Cost_NonNegative", "[Cost] >= 0");
+                        });
+                });
+
             modelBuilder.Entity("SmartHome.Web.Data.Entities.Manufacturer", b =>
                 {
                     b.Property<int>("Id")
@@ -726,9 +772,33 @@ namespace SmartHome.Web.Migrations
                     b.Navigation("Room");
                 });
 
+            modelBuilder.Entity("SmartHome.Web.Data.Entities.MaintenanceLog", b =>
+                {
+                    b.HasOne("SmartHome.Web.Data.Entities.ApplicationUser", "CreatedBy")
+                        .WithMany()
+                        .HasForeignKey("CreatedById")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("SmartHome.Web.Data.Entities.Device", "Device")
+                        .WithMany("MaintenanceLogs")
+                        .HasForeignKey("DeviceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("CreatedBy");
+
+                    b.Navigation("Device");
+                });
+
             modelBuilder.Entity("SmartHome.Web.Data.Entities.Category", b =>
                 {
                     b.Navigation("Devices");
+                });
+
+            modelBuilder.Entity("SmartHome.Web.Data.Entities.Device", b =>
+                {
+                    b.Navigation("MaintenanceLogs");
                 });
 
             modelBuilder.Entity("SmartHome.Web.Data.Entities.Manufacturer", b =>
