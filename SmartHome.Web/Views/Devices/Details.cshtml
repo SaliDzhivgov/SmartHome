@@ -72,5 +72,6 @@
                 <dd class="col-sm-8 mb-0">@(string.IsNullOrWhiteSpace(Model.Notes) ? "—" : Model.Notes)</dd>
             </dl>
         </div>
+        <partial name="_MaintenanceLogs" model="Model" />
     </div>
 </div>

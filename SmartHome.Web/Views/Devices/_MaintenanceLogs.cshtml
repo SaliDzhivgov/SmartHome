@@ -1,0 +1,56 @@
+﻿@model DeviceDetailsViewModel
+@{
+    string currentUserId = User.GetId();
+    bool isAdministrator = User.IsInRole(RoleNames.Administrator);
+}
+
+<div class="sh-panel mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 fw-bold m-0"><i class="bi bi-tools"></i> История на поддръжката</h2>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a asp-controller="MaintenanceLogs" asp-action="Create" asp-route-deviceId="@Model.Id" class="btn btn-sm btn-primary">
+                <i class="bi bi-plus-lg"></i> Нов запис
+            </a>
+        }
+    </div>
+
+    @if (!Model.MaintenanceLogs.Any())
+    {
+        <p class="text-muted small mb-0">Все още няма записи за поддръжка.</p>
+    }
+    else
+    {
+        <ul class="list-group list-group-flush">
+            @foreach (var log in Model.MaintenanceLogs)
+            {
+                <li class="list-group-item px-0 d-flex justify-content-between align-items-start gap-3">
+                    <div>
+                        <div class="fw-semibold">@log.Title</div>
+                        @if (!string.IsNullOrWhiteSpace(log.Description))
+                        {
+                            <div class="small text-muted">@log.Description</div>
+                        }
+                        <div class="small text-muted mt-1">
+                            <i class="bi bi-calendar3"></i> @log.PerformedOn.ToString("dd.MM.yyyy")
+                            · <i class="bi bi-person"></i> @log.CreatedByName
+                            @if (log.Cost.HasValue)
+                            {
+                                <text>· <i class="bi bi-cash"></i> @log.Cost.Value.ToString("0.00") €</text>
+                            }
+                        </div>
+                    </div>
+                    @if (isAdministrator || log.CreatedById == currentUserId)
+                    {
+                        <form asp-controller="MaintenanceLogs" asp-action="Delete" asp-route-id="@log.Id" method="post" class="m-0">
+                            <button type="submit" class="btn btn-sm btn-outline-danger" title="Изтрий записа"
+                                    onclick="return confirm('Да изтрия ли този запис?');">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </form>
+                    }
+                </li>
+            }
+        </ul>
+    }
+</div>

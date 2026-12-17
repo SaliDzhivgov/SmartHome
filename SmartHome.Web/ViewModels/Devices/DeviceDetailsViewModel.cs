@@ -1,4 +1,6 @@
-﻿namespace SmartHome.Web.ViewModels.Devices
+﻿using SmartHome.Web.ViewModels.MaintenanceLogs;
+
+namespace SmartHome.Web.ViewModels.Devices
 {
     public class DeviceDetailsViewModel
     {
@@ -27,5 +29,7 @@
         public string ManufacturerName { get; set; } = null!;
 
         public string? ManufacturerWebsite { get; set; }
+
+        public IEnumerable<MaintenanceLogViewModel> MaintenanceLogs { get; set; } = new List<MaintenanceLogViewModel>();
     }
 }

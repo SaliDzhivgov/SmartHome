@@ -11,10 +11,12 @@ namespace SmartHome.Web.Controllers
     public class DevicesController : Controller
     {
         private readonly IDeviceService deviceService;
+        private readonly IMaintenanceLogService maintenanceLogService;
 
-        public DevicesController(IDeviceService deviceService)
+        public DevicesController(IDeviceService deviceService, IMaintenanceLogService maintenanceLogService)
         {
             this.deviceService = deviceService;
+            this.maintenanceLogService = maintenanceLogService;
         }
 
         [HttpGet]
@@ -35,6 +37,7 @@ namespace SmartHome.Web.Controllers
                 return NotFound();
             }
 
+            model.MaintenanceLogs = await maintenanceLogService.GetForDeviceAsync(id);
             return View(model);
         }
 
