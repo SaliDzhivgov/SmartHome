@@ -23,12 +23,15 @@
 
         <div class="mt-auto d-flex align-items-center justify-content-between">
             <span class="sh-power"><i class="bi bi-lightning-charge-fill"></i> @Model.PowerWatts.ToString("0.#") W</span>
-            <form asp-controller="Devices" asp-action="Toggle" asp-route-id="@Model.Id" method="post" class="m-0">
-                <input type="hidden" name="returnUrl" value="@returnUrl" />
-                <button type="submit" class="btn btn-sm sh-toggle-btn" title="@(Model.IsOn ? "Изключи" : "Включи")">
-                    <i class="bi bi-power"></i> @(Model.IsOn ? "Изключи" : "Включи")
-                </button>
-            </form>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <form asp-controller="Devices" asp-action="Toggle" asp-route-id="@Model.Id" method="post" class="m-0">
+                    <input type="hidden" name="returnUrl" value="@returnUrl" />
+                    <button type="submit" class="btn btn-sm sh-toggle-btn" title="@(Model.IsOn ? "Изключи" : "Включи")">
+                        <i class="bi bi-power"></i> @(Model.IsOn ? "Изключи" : "Включи")
+                    </button>
+                </form>
+            }
         </div>
     </div>
 </div>

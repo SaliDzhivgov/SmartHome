@@ -3,9 +3,11 @@ using SmartHome.Web.Common;
 using SmartHome.Web.Infrastructure;
 using SmartHome.Web.Services.Interfaces;
 using SmartHome.Web.ViewModels.Rooms;
-
+using Microsoft.AspNetCore.Authorization;
+ 
 namespace SmartHome.Web.Controllers
 {
+    [Authorize]
     public class RoomsController : Controller
     {
         private readonly IRoomService roomService;
@@ -16,6 +18,7 @@ namespace SmartHome.Web.Controllers
         }
 
         [HttpGet]
+        [AllowAnonymous]
         public async Task<IActionResult> Index()
         {
             var model = await roomService.GetAllAsync();
@@ -23,6 +26,7 @@ namespace SmartHome.Web.Controllers
         }
 
         [HttpGet]
+        [AllowAnonymous]
         public async Task<IActionResult> Details(int id)
         {
             var model = await roomService.GetDetailsAsync(id);
@@ -91,6 +95,7 @@ namespace SmartHome.Web.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = RoleNames.Administrator)]
         public async Task<IActionResult> Delete(int id)
         {
             var model = await roomService.GetForDeleteAsync(id);
@@ -105,6 +110,7 @@ namespace SmartHome.Web.Controllers
         [HttpPost]
         [ActionName(nameof(Delete))]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = RoleNames.Administrator)]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var result = await roomService.DeleteAsync(id);

@@ -52,7 +52,10 @@ else
                             <td class="text-end text-nowrap">
                                 <a asp-action="Details" asp-route-id="@room.Id" class="btn btn-sm btn-outline-dark" title="Детайли"><i class="bi bi-eye"></i></a>
                                 <a asp-action="Edit" asp-route-id="@room.Id" class="btn btn-sm btn-outline-dark" title="Редактирай"><i class="bi bi-pencil"></i></a>
-                                <a asp-action="Delete" asp-route-id="@room.Id" class="btn btn-sm btn-outline-danger" title="Изтрий"><i class="bi bi-trash"></i></a>
+                                @if (User.IsInRole(RoleNames.Administrator))
+                                {
+                                    <a asp-action="Delete" asp-route-id="@room.Id" class="btn btn-sm btn-outline-danger" title="Изтрий"><i class="bi bi-trash"></i></a>
+                                }
                             </td>
                         </tr>
                     }

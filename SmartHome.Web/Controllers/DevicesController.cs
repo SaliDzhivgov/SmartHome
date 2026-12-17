@@ -3,9 +3,11 @@ using SmartHome.Web.Common;
 using SmartHome.Web.Infrastructure;
 using SmartHome.Web.Services.Interfaces;
 using SmartHome.Web.ViewModels.Devices;
+using Microsoft.AspNetCore.Authorization;
 
 namespace SmartHome.Web.Controllers
 {
+    [Authorize]
     public class DevicesController : Controller
     {
         private readonly IDeviceService deviceService;
@@ -16,6 +18,7 @@ namespace SmartHome.Web.Controllers
         }
 
         [HttpGet]
+        [AllowAnonymous]
         public async Task<IActionResult> Index(DeviceFilterViewModel filter)
         {
             var model = await deviceService.GetFilteredAsync(filter);
@@ -23,6 +26,7 @@ namespace SmartHome.Web.Controllers
         }
 
         [HttpGet]
+        [AllowAnonymous]
         public async Task<IActionResult> Details(int id)
         {
             var model = await deviceService.GetDetailsAsync(id);
@@ -100,6 +104,7 @@ namespace SmartHome.Web.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = RoleNames.Administrator)]
         public async Task<IActionResult> Delete(int id)
         {
             var model = await deviceService.GetDetailsAsync(id);
@@ -112,6 +117,7 @@ namespace SmartHome.Web.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = RoleNames.Administrator)]
         [ActionName(nameof(Delete))]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
